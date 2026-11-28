@@ -41,7 +41,7 @@ Desktop theme + installer for Arch-based systems. The ISO that ships this theme 
 
 ## Settings
 
-- **SweetPotatOs Settings** (`swirl/scripts/settings.py`): GTK hub for themer, waypaper/Laniakea, corners and gaps, Smart Brightness, caffeine, and common system tools. Bound as **Mod+,** via `sweetpotatos-settings` on SweetPotatOs. Escape closes it. Keep toggles as wrappers around the existing scripts — do not fork state.
+- **SweetPotatOs Settings** (`swirl/scripts/settings.py`): GTK hub with a rail (Look embeds themer; Desktop; System; Apps = Spore/tuber; Help embeds keybinds). Bound as **Mod+,**; deep-link with `sweetpotatos-settings open look|desktop|system|apps|help`. Waypaper/Laniakea still open as their own apps (Laniakea is GTK4). Escape closes it. Keep toggles as wrappers — do not fork state.
 
 ## Brightness
 
