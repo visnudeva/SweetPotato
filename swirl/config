@@ -32,13 +32,10 @@ set $music spore
 exec_always ~/.config/swirl/scripts/ensure-wallpaper.sh
 
 ### Idle configuration
-# Lock after idle. Lid suspend is logind. No compositor output power-off —
-# that path left some laptops asleep with the LED on and unable to wake.
-# after-resume still turns the panel back on if firmware left it dark.
-exec swayidle -w \
-          timeout 300 '$lockcmd' \
-          before-sleep '$lockcmd' \
-          after-resume 'swaymsg "output * power on"'
+# Lock / optional idle suspend via idle.sh (Settings → Power). Lid suspend
+# is logind. No compositor output power-off — that path left some laptops
+# asleep with the LED on and unable to wake.
+exec ~/.config/swirl/scripts/idle.sh
 
 ### Input configuration
 #
