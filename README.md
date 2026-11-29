@@ -105,7 +105,6 @@ Re-login once so close buttons and PATH fixes apply fully.
 | Images | swayimg |
 | Torrents | tuber |
 | Webcam | guvcview |
-| Color picker | hyprpicker |
 | Packages | Shelly (+ yay / AUR) |
 | Disks | GNOME Disks |
 

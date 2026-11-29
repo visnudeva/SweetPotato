@@ -62,7 +62,6 @@ PACMAN_PKGS=(
   mupdf
   gimp
   guvcview
-  hyprpicker
   unzip
   zip
   7zip
