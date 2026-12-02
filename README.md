@@ -83,7 +83,7 @@ Re-login once so close buttons and PATH fixes apply fully.
 | `Mod+c` | Caffeine toggle (no sleep / idle lock) |
 | `Mod+Ctrl+b` | Smart Brightness toggle (max backlight for fullscreen video) |
 | `Mod+Shift+e` | Exit Swirl |
-| `Mod+Escape` | Hub (Controls; also power menu — toggle) |
+| `Mod+,` / `Mod+Escape` | Hub (Controls; also power menu — toggle) |
 | `Mod+Shift+c` | Reload config |
 
 `Mod` is usually the Super/Windows key. After each login, a notification points at `Mod+?` for the floating cheatsheet. On that page, `Mod+Shift+w` opens the project website and `Mod+Shift+x` toggles the login reminder.
