@@ -658,6 +658,16 @@ class Settings(Gtk.Window):
 
     def _build_help(self):
         box, sheet = self._scrolled_sheet()
+        # Keybinds first — no section head (row title already says Keybinds).
+        keys = self._card(sheet)
+        self._action_card_row(
+            keys,
+            "Keybinds (Mod+?)",
+            "",
+            "Open",
+            open_keybinds,
+        )
+
         maint = self._card(sheet)
         self._action_card_row(
             maint,
@@ -691,15 +701,6 @@ class Settings(Gtk.Window):
             "",
             "Open",
             open_website,
-        )
-
-        keys = self._card(sheet, "Keybinds")
-        self._action_card_row(
-            keys,
-            "Keybinds (Mod+?)",
-            "",
-            "Open",
-            open_keybinds,
         )
         return box
 
