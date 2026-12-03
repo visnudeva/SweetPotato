@@ -510,21 +510,8 @@ class Settings(Gtk.Window):
         card.pack_start(row, False, False, 0)
         return control
 
-    def _on_off_toggle(self, handler):
-        """Accent On/Off button (replaces Gtk.Switch in Hub controls)."""
-        btn = Gtk.ToggleButton.new_with_label("Off")
-        btn.get_style_context().add_class("spo-toggle")
-        btn.set_valign(Gtk.Align.CENTER)
-
-        def _sync_label(button, *_args):
-            button.set_label("On" if button.get_active() else "Off")
-
-        btn.connect("notify::active", _sync_label)
-        btn.connect("notify::active", handler)
-        return btn
-
     def _switch_card_row(self, card, title, desc, handler):
-        return self._card_row(card, title, desc, self._on_off_toggle(handler))
+        return self._card_row(card, title, desc, spo_ui.make_on_off_toggle(handler))
 
     def _action_card_row(self, card, title, desc, btn_label, handler, css_class=None):
         btn = Gtk.Button.new_with_label(btn_label)
@@ -593,7 +580,7 @@ class Settings(Gtk.Window):
         lbl.set_xalign(0)
         lbl.set_hexpand(True)
         lbl.set_valign(Gtk.Align.CENTER)
-        sw = self._on_off_toggle(handler)
+        sw = spo_ui.make_on_off_toggle(handler)
         tile.pack_start(lbl, True, True, 0)
         tile.pack_end(sw, False, False, 0)
         return sw, tile
@@ -747,7 +734,7 @@ class Settings(Gtk.Window):
         text = Gtk.Label(label=label)
         text.set_xalign(0)
         text.set_hexpand(True)
-        switch = self._on_off_toggle(handler)
+        switch = spo_ui.make_on_off_toggle(handler)
         row.pack_start(text, True, True, 0)
         row.pack_start(switch, False, False, 0)
         parent.pack_start(row, False, False, 0)
@@ -836,9 +823,7 @@ class Settings(Gtk.Window):
             return
         self._setting = True
         try:
-            switch.set_active(active)
-            if isinstance(switch, Gtk.ToggleButton):
-                switch.set_label("On" if active else "Off")
+            spo_ui.set_on_off_active(switch, active)
         finally:
             self._setting = False
 
