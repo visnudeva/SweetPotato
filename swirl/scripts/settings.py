@@ -510,10 +510,21 @@ class Settings(Gtk.Window):
         card.pack_start(row, False, False, 0)
         return control
 
+    def _on_off_toggle(self, handler):
+        """Accent On/Off button (replaces Gtk.Switch in Hub controls)."""
+        btn = Gtk.ToggleButton.new_with_label("Off")
+        btn.get_style_context().add_class("spo-toggle")
+        btn.set_valign(Gtk.Align.CENTER)
+
+        def _sync_label(button, *_args):
+            button.set_label("On" if button.get_active() else "Off")
+
+        btn.connect("notify::active", _sync_label)
+        btn.connect("notify::active", handler)
+        return btn
+
     def _switch_card_row(self, card, title, desc, handler):
-        sw = Gtk.Switch()
-        sw.connect("notify::active", handler)
-        return self._card_row(card, title, desc, sw)
+        return self._card_row(card, title, desc, self._on_off_toggle(handler))
 
     def _action_card_row(self, card, title, desc, btn_label, handler, css_class=None):
         btn = Gtk.Button.new_with_label(btn_label)
@@ -573,7 +584,7 @@ class Settings(Gtk.Window):
         return row
 
     def _toggle_tile(self, title, handler):
-        """Compact connection/session tile: label + switch."""
+        """Compact connection/session tile: label + accent On/Off button."""
         tile = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         tile.get_style_context().add_class("spo-tile")
         tile.set_hexpand(True)
@@ -582,9 +593,7 @@ class Settings(Gtk.Window):
         lbl.set_xalign(0)
         lbl.set_hexpand(True)
         lbl.set_valign(Gtk.Align.CENTER)
-        sw = Gtk.Switch()
-        sw.set_valign(Gtk.Align.CENTER)
-        sw.connect("notify::active", handler)
+        sw = self._on_off_toggle(handler)
         tile.pack_start(lbl, True, True, 0)
         tile.pack_end(sw, False, False, 0)
         return sw, tile
@@ -738,9 +747,7 @@ class Settings(Gtk.Window):
         text = Gtk.Label(label=label)
         text.set_xalign(0)
         text.set_hexpand(True)
-        switch = Gtk.Switch()
-        switch.set_valign(Gtk.Align.CENTER)
-        switch.connect("notify::active", handler)
+        switch = self._on_off_toggle(handler)
         row.pack_start(text, True, True, 0)
         row.pack_start(switch, False, False, 0)
         parent.pack_start(row, False, False, 0)
@@ -828,8 +835,12 @@ class Settings(Gtk.Window):
         if switch is None:
             return
         self._setting = True
-        switch.set_active(active)
-        self._setting = False
+        try:
+            switch.set_active(active)
+            if isinstance(switch, Gtk.ToggleButton):
+                switch.set_label("On" if active else "Off")
+        finally:
+            self._setting = False
 
     def refresh(self):
         self._set_switch(self.sw_frames, frames_on())

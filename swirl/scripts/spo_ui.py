@@ -339,6 +339,28 @@ def panel_css(
               min-width: 48px;
               padding: 1px 6px;
             }}
+            /* Hub on/off controls — raised when off, accent fill when on. */
+            button.spo-toggle {{
+              min-height: 24px;
+              min-width: 44px;
+              padding: 1px 10px;
+              font-weight: bold;
+            }}
+            button.spo-toggle:checked {{
+              background-image: none;
+              background-color: #{p['accent']};
+              color: #{p['on_accent']};
+              border-color: #{p['accent']};
+            }}
+            button.spo-toggle:checked:hover {{
+              background-image: none;
+              background-color: #{p['accent']};
+              color: #{p['on_accent']};
+              border-color: #{p['highlight']};
+            }}
+            button.spo-toggle:checked label {{
+              color: #{p['on_accent']};
+            }}
             """.encode()
 
 
