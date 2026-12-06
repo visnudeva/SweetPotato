@@ -373,8 +373,19 @@ mkdir -p \
   "${HOME}/.config/networkmanager-dmenu" \
   "${HOME}/.themes" \
   "${HOME}/.local/share/backgrounds" \
+  "${HOME}/Desktop" \
+  "${HOME}/Documents" \
+  "${HOME}/Downloads" \
+  "${HOME}/Music" \
   "${HOME}/Pictures/Screenshots" \
-  "${HOME}/Videos"
+  "${HOME}/Videos" \
+  "${HOME}/Templates" \
+  "${HOME}/Public" \
+  "${HOME}/Projects"
+# Thunar Places reads ~/.config/user-dirs.dirs (Swirl never hits the systemd unit).
+if command -v xdg-user-dirs-update >/dev/null 2>&1; then
+  xdg-user-dirs-update 2>/dev/null || true
+fi
 
 # Wallpapers (default SpoNeon + extras for Mod+Ctrl+w)
 mkdir -p "${WALLPAPER_DST_DIR}"
