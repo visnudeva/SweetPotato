@@ -90,7 +90,6 @@ PACMAN_PKGS=(
   power-profiles-daemon
   # desktop essentials often forgotten on Wayland
   mako
-  udiskie
   file-roller
   xdg-user-dirs
   qt6-wayland
