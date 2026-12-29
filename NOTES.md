@@ -43,6 +43,8 @@ Desktop theme + installer for Arch-based systems. The ISO that ships this theme 
 
 - **SweetPotatOs Settings** (`swirl/scripts/settings.py`): GTK hub with a rail (Look embeds themer; Desktop; System; Apps = Spore/tuber; Resources links keybinds via Mod+? cheatsheet). Bound as **Mod+,**; deep-link with `sweetpotatos-settings open look|desktop|system|apps|help`. Waypaper/Laniakea still open as their own apps (Laniakea is GTK4). Escape closes it. Keep toggles as wrappers — do not fork state.
 
+- **Themes** (`swirl/scripts/theme.sh`, `hue.py`): one list (sweet potato, ube, lime, dragon fruit, blueberry, monochrome), each with a dark and a light palette. State is `id=` + `mode=` in `~/.config/sweetpotatos/theme`; panels read it through `spo_ui.theme_mode`. Files without `mode=` are from the old split lists and are migrated on apply.
+
 ## Brightness
 
 - Laptop backlight via plain `brightnessctl` (`swirl/scripts/brightness.sh`). Keys: `XF86MonBrightnessUp/Down`. Keep this simple — do not add `-n` (`--min-value`) or FSB100-style clampers.
