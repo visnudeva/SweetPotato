@@ -54,12 +54,10 @@ PACMAN_PKGS=(
   galculator
   gnome-disk-utility
   # media / creative
-  swayimg
   mpv
   mpv-mpris
   yt-dlp
   ffmpeg
-  mupdf
   gimp
   guvcview
   unzip
@@ -543,10 +541,11 @@ cp -f "${SCRIPT_DIR}/foot/foot.ini" "${HOME}/.config/foot/foot.ini"
 ok "Foot themed"
 
 # Image viewer: tile like other windows, with Swirl's border
-mkdir -p "${HOME}/.config/swayimg"
-rm -f "${HOME}/.config/swayimg/config"
-cp -f "${SCRIPT_DIR}/swayimg/init.lua" "${HOME}/.config/swayimg/init.lua"
-ok "swayimg tiled window"
+rm -rf "${HOME}/.config/swayimg"
+if [[ -f "${SCRIPT_DIR}/mimeapps.list" ]]; then
+  cp -f "${SCRIPT_DIR}/mimeapps.list" "${HOME}/.config/mimeapps.list"
+  ok "peel opens documents and pictures"
+fi
 
 # Fastfetch — ASCII SPLogo (chafa/PNG needs cell pixel size; falls back to Arch otherwise)
 mkdir -p "${HOME}/.config/fastfetch"

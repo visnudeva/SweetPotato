@@ -101,8 +101,7 @@ Re-login once so close buttons and PATH fixes apply fully.
 | Image edit | GIMP |
 | Music / radio | Spore |
 | Nearby share | LocalSend |
-| PDF | mupdf |
-| Images | swayimg |
+| Documents and images | peel |
 | Torrents | tuber |
 | Webcam | guvcview |
 | Packages | Shelly (+ yay / AUR) |
